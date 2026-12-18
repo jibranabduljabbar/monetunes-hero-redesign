@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f6f2" />
+    <meta name="description" content="An independent responsive React and Tailwind concept for the Monetunes homepage hero. Discover royalties you may be owed worldwide." />
+    <meta property="og:title" content="Monetunes Hero | Frontend Concept" />
+    <meta property="og:description" content="An independently built responsive hero concept for a music royalty collection platform." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Monetunes | Find royalties you're owed</title>
+    <script>
+      (function () {
+        var param = new URLSearchParams(location.search).get('theme')
+        var saved = param === 'dark' || param === 'light' ? param : localStorage.getItem('theme')
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
